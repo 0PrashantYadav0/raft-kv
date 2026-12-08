@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # demo.sh — spins up a 3-node raft-kv cluster, writes data, kills the leader,
-# and proves the data survives a rolling node failure (the resume headline).
+# and proves the data survives a rolling node failure.
 #
 # Portable to macOS's stock bash 3.2 (no associative arrays).
 set -euo pipefail
