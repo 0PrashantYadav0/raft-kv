@@ -145,7 +145,7 @@ type Node struct {
 	nextIndex  map[NodeID]uint64
 	matchIndex map[NodeID]uint64
 	// lastContact records the last time each peer acknowledged us as leader.
-	// It backs the leader lease used for linearizable reads.
+	// It backs the leader lease used for leader-only reads.
 	lastContact map[NodeID]time.Time
 
 	// Election bookkeeping.
@@ -328,7 +328,7 @@ func (n *Node) IsLeader() bool {
 	return n.role == Leader
 }
 
-// CanServeRead reports whether this node may serve a linearizable read now. It
+// CanServeRead reports whether this node may serve a leader-lease read now. It
 // must (1) be the leader, (2) have committed an entry in its current term (so
 // its commit index reflects the latest state), and (3) hold a quorum lease — a
 // majority of peers acknowledged it as leader within one election timeout. This

@@ -45,7 +45,7 @@ func TestLogReplicationConverges(t *testing.T) {
 	}
 }
 
-// TestLeaderFailoverNoDataLoss is the flagship scenario from the resume:
+// TestLeaderFailoverNoDataLoss is the main failover scenario:
 // kill the leader, confirm a new one is elected and no committed data is lost.
 func TestLeaderFailoverNoDataLoss(t *testing.T) {
 	h := newHarness(t, 5, 0)

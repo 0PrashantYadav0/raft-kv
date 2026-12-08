@@ -76,7 +76,7 @@ not a wrapper around a library — to demonstrate depth in:
 - **Snapshotting / log compaction** (§7): once enough entries accumulate, the
   FSM is snapshotted and the log prefix is truncated; a follower that has fallen
   behind the leader's log start is caught up with `InstallSnapshot`.
-- **Linearizable reads via a leader lease:** reads are served only by a leader
+- **Leader-lease reads:** reads are served only by a leader
   that has committed an entry in its current term *and* holds a quorum lease (a
   majority of peers acknowledged it within one election timeout), so a
   partitioned old leader cannot return stale data. Followers return a leader
@@ -112,7 +112,7 @@ safety/liveness issues were found and fixed, each with a regression test:
 # build the binaries
 make build
 
-# run the flagship failover demo (3 nodes, kill the leader, data survives)
+# run the failover demo (3 nodes, kill the leader, data survives)
 make demo
 ```
 

@@ -1,8 +1,6 @@
 # raft-kv — Makefile
-# Uses the Walmart sysproxy for module fetches when needed.
 
 GOPATH_BIN := $(shell go env GOPATH)/bin
-PROXY_ENV  := HTTPS_PROXY=http://sysproxy.wal-mart.com:8080 HTTP_PROXY=http://sysproxy.wal-mart.com:8080
 
 .PHONY: all build test race vet fmt cover proto tidy demo install clean
 
@@ -36,7 +34,7 @@ proto:
 		proto/raftkv.proto
 
 tidy:
-	$(PROXY_ENV) go mod tidy
+	go mod tidy
 
 demo: build
 	./scripts/demo.sh

@@ -70,7 +70,7 @@ func (s *Server) Delete(ctx context.Context, req *pb.DeleteRequest) (*pb.DeleteR
 	return &pb.DeleteResponse{Ok: true}, nil
 }
 
-// Get serves a linearizable read. It only succeeds on a leader that holds a
+// Get serves a leader-lease read. It only succeeds on a leader that holds a
 // current-term quorum lease; otherwise it returns a leader hint so the client
 // can redirect (and avoids serving stale data from a partitioned old leader).
 func (s *Server) Get(_ context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {

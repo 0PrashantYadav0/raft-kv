@@ -77,7 +77,7 @@ func (s *Store) Apply(cmd []byte) any {
 }
 
 // Get returns the value for key and whether it exists. Safe for concurrent use
-// with Apply because reads are linearizable only when routed through the leader;
+// with Apply because consistent reads must be routed through the leader;
 // this method returns the local replica's view.
 func (s *Store) Get(key string) ([]byte, bool) {
 	s.mu.RLock()
